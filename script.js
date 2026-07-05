@@ -2,6 +2,8 @@ const todoInput = document.querySelector("#todoInput")
 const addBtn = document.querySelector("#addBtn")
 const todos = document.querySelector("#todos")
 const todoText = document.querySelector("#todoText")
+const completed = document.querySelector("#completed")
+const uncompleted = document.querySelector("#uncompleted")
 
 const todoList = JSON.parse(localStorage.getItem("todos")) || []
 
@@ -18,6 +20,17 @@ const UI = ()=>{
                     </div>
                 </li>`
     })
+    let completedTodo=0
+    let uncompletedTodo=0
+    todoList.forEach((todo)=>{
+        if(todo.isCompleted){
+            completedTodo++
+        }else{
+            uncompletedTodo++
+        }
+    })
+    completed.textContent=completedTodo
+    uncompleted.textContent=uncompletedTodo
 }
 
 UI()
